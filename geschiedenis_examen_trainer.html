@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geschiedenis — Examen Trainer</title>
+<style>
+:root{--bg:#101827;--panel:#19263a;--panel2:#22334b;--text:#f4f7fb;--muted:#aebbd0;--accent:#f0b44d;--good:#55d69e;--bad:#ff7777;--line:#344761}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#101827,#17243a 60%,#111b2b);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+header{padding:28px 18px 18px;text-align:center}header h1{font-size:clamp(28px,5vw,42px);margin:0 0 6px}header p{color:var(--muted);margin:0}
+main{max-width:1050px;margin:auto;padding:0 16px 48px}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+button,.tab{border:0;border-radius:12px;padding:11px 15px;background:var(--panel2);color:var(--text);font-weight:650;cursor:pointer}
+button:hover,.tab:hover{filter:brightness(1.15)}button.primary,.tab.active{background:var(--accent);color:#182131}
+.panel{background:rgba(25,38,58,.96);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 12px 30px #0002}
+h2{margin:0 0 14px;font-size:24px}h3{margin:18px 0 8px}p{margin:8px 0}.muted{color:var(--muted)}.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.topic{padding:17px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);cursor:pointer}.topic strong{display:block;font-size:17px}.topic span{color:var(--muted);font-size:13px}
+.statrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.stat{background:var(--panel2);padding:10px 14px;border-radius:12px;color:var(--muted)}.stat b{color:var(--text)}
+.progress{height:9px;background:#0d1522;border-radius:99px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:var(--good);width:0;transition:width .25s}
+.question{font-size:21px;font-weight:700;margin:14px 0 18px}.answers{display:grid;gap:9px}.answer{width:100%;text-align:left;background:#263a54;border:1px solid #3a526f;padding:13px 15px;border-radius:12px;color:var(--text)}.answer.correct{border-color:var(--good);background:#174536}.answer.wrong{border-color:var(--bad);background:#512d37}.answer:disabled{cursor:default}
+.feedback{margin:14px 0;padding:12px 14px;border-radius:12px;background:#253750}.feedback.good{border-left:4px solid var(--good)}.feedback.bad{border-left:4px solid var(--bad)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.small{font-size:13px;color:var(--muted)}
+.timeline{display:grid;gap:9px}.era{display:grid;grid-template-columns:145px 1fr;gap:12px;padding:12px;border-radius:12px;background:var(--panel2)}.date{color:var(--accent);font-weight:750}
+input[type=text]{width:100%;padding:13px;border-radius:11px;border:1px solid var(--line);background:#101b2c;color:white;font:inherit}
+.flashcard{min-height:180px;display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,#263a54,#1a2a40);border:1px solid #405672;border-radius:16px;padding:25px;cursor:pointer}.flashcard .term{font-size:27px;font-weight:800}.flashcard .hint{color:var(--muted);margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:600px){.era{grid-template-columns:1fr;gap:2px}.panel{padding:17px}.question{font-size:19px}}
+</style>
+</head>
+<body>
+<header><h1>🏛️ Geschiedenis — Examen Trainer</h1><p>Oefen de tijdlijn, Germanen, Romeinen en de Frankische/Karolingische heersers.</p></header>
+<main>
+<div class="statrow"><div class="stat">⭐ Score: <b id="score">0</b></div><div class="stat">✅ Juist: <b id="right">0</b></div><div class="stat">🔥 Reeks: <b id="streak">0</b></div></div>
+<div class="tabs">
+<button class="tab active" data-tab="home">Start</button><button class="tab" data-tab="quiz">Quiz</button><button class="tab" data-tab="timeline">Tijdlijn</button><button class="tab" data-tab="cards">Flitskaarten</button><button class="tab" data-tab="typing">Typ het antwoord</button>
+</div>
+<section id="home" class="view">
+<div class="panel"><h2>Kies wat je wilt oefenen</h2><p class="muted">De vragen zijn gebaseerd op de drie PowerPoints en de examenafbakening die je doorgaf. De andere hoofdstukken uit de examenafbakening zijn niet in deze bestanden uitgewerkt.</p>
+<div class="grid">
+<div class="topic" onclick="startQuiz('all')"><strong>🎲 Alles door elkaar</strong><span>Gemengde examenvragen</span></div>
+<div class="topic" onclick="startQuiz('timeline')"><strong>⏳ Tijdlijn</strong><span>Periodes, data en kenmerken</span></div>
+<div class="topic" onclick="startQuiz('germanen')"><strong>🛡️ Germanen & Romeinen</strong><span>Bronnen, volksverhuizing, Hunnen</span></div>
+<div class="topic" onclick="startQuiz('heersers')"><strong>👑 Krijgers worden heersers</strong><span>Clovis, hofmeiers, Karel de Grote</span></div>
+</div></div>
+<div class="panel"><h2>Wat zit erin?</h2><ul><li>Meerkeuzevragen met uitleg na elk antwoord.</li><li>Een tijdlijn om de periodes en jaartallen te herhalen.</li><li>Flitskaarten om begrippen actief te leren.</li><li>Een typmodus om jezelf zonder antwoordopties te testen.</li><li>Je score en reeks worden tijdens deze sessie bijgehouden.</li></ul></div>
+</section>
+<section id="quiz" class="view hidden"><div class="panel"><div class="small" id="quizTopic">Gemengde quiz</div><div class="progress"><div id="bar"></div></div><div class="small" id="count"></div><div class="question" id="question"></div><div class="answers" id="answers"></div><div id="feedback"></div><div class="controls"><button id="next" class="primary hidden" onclick="nextQuestion()">Volgende vraag →</button><button onclick="goHome()">Stop quiz</button></div></div></section>
+<section id="timeline" class="view hidden"><div class="panel"><h2>De tijdlijn</h2><p class="muted">Leer vooral de volgorde, begin- en einddata en typische kenmerken.</p><div class="timeline" id="timelineList"></div></div></section>
+<section id="cards" class="view hidden"><div class="panel"><h2>Flitskaarten</h2><p class="muted">Denk eerst zelf na. Klik daarna op de kaart om de uitleg te zien.</p><div class="flashcard" id="flash" onclick="flipCard()"><div><div class="term" id="flashTerm"></div><div class="hint" id="flashHint">Klik om het antwoord te tonen</div></div></div><div class="controls"><button onclick="prevCard()">← Vorige</button><button class="primary" onclick="nextCard()">Volgende →</button><span class="small" id="cardCount"></span></div></div></section>
+<section id="typing" class="view hidden"><div class="panel"><h2>Typ het antwoord</h2><p class="muted">Schrijf een kort antwoord. Je krijgt een voorbeeldantwoord om mee te vergelijken.</p><div class="small" id="typeCount"></div><div class="question" id="typeQ"></div><input id="typed" type="text" placeholder="Typ hier je antwoord…" autocomplete="off"><div class="controls"><button class="primary" onclick="showTyped()">Controleer</button><button onclick="nextTyped()">Andere vraag</button></div><div id="typedFeedback"></div></div></section>
+</main><footer>Oefensite geschiedenis • Gebaseerd op jouw opgeladen cursusmateriaal</footer>
+<script>
+const questions=[
+['timeline','Welke periode begint rond 3.300 v.Chr.?',['Oude nabije oosten','Klassieke oudheid','Middeleeuwen','Nieuwe steentijd'],0,'De oude nabije oosten-periode loopt van ongeveer 3.300 v.Chr. tot 800 v.Chr.'],
+['timeline','Wanneer begint de klassieke oudheid?',['476 na Chr.','800 v.Chr.','1492','1789'],1,'De klassieke oudheid loopt van 800 v.Chr. tot 476 na Chr.'],
+['timeline','Welk jaartal hoort bij de val van het West-Romeinse Rijk?',['395','476','800','1492'],1,'476 is het begin van de middeleeuwen in deze tijdlijn.'],
+['timeline','Welke gebeurtenis hoort bij 1492?',['Franse Revolutie','Ontdekking van Amerika door Columbus','Val van de Berlijnse Muur','Ontstaan van België'],1,'De vroegmoderne tijd begint in 1492.'],
+['timeline','Welke periode loopt van 1789 tot 1945?',['Middeleeuwen','Moderne tijd','Hedendaagse tijd','Klassieke oudheid'],1,'De moderne tijd loopt van 1789 tot 1945.'],
+['timeline','Wat is een belangrijk kenmerk van de oude steentijd?',['Landbouwsamenleving','Vaste woonplaatsen','Jagen, plukken en vissen','Boekdrukkunst'],2,'Mensen leefden als jager-verzamelaars en hadden geen vaste verblijfplaats.'],
+['timeline','Wat veranderde in de nieuwe steentijd?',['Overgang naar landbouw','Ontstaan van internet','Val van Rome','Industriële revolutie'],0,'Er was een overgang van jager-verzamelaar naar landbouwsamenleving.'],
+['timeline','Welke uitvinding ontstond in het oude nabije oosten?',['Boekdrukkunst','(Spijker)schrift','Stoommachine','Internet'],1,'De PowerPoint vermeldt het ontstaan van het (spijker)schrift.'],
+['timeline','Wat hoort bij de hedendaagse periode vanaf 1945?',['Koude Oorlog','Rome wordt gesticht','Renaissance begint','Clovis wordt koning'],0,'Na WOII ontstond spanning tussen de VS en de USSR: de Koude Oorlog.'],
+['germanen','Tot welke vier domeinen kan je de samenleving indelen?',['Kerk, leger, school, gezin','Economisch, politiek, cultureel, sociaal','Land, water, lucht, vuur','Koning, paus, graaf, boer'],1,'De vier domeinen zijn economisch, politiek, cultureel en sociaal.'],
+['germanen','Waarom weten we iets over de Germanen, hoewel ze zelf geen schriftelijke cultuur hadden?',['Door alleen Germaanse boeken','Door materiële bronnen en geschreven bronnen van anderen','Door televisie','Omdat ze alles op muren schreven'],1,'We gebruiken materiële bronnen en teksten van bijvoorbeeld Romeinse auteurs.'],
+['germanen','Wie schreef Germania, rond 98 na Chr.?',['Clovis','Tacitus','Einhard','Gregorius van Tours'],1,'Tacitus schreef Germania.'],
+['germanen','Waarom moeten we voorzichtig zijn met Germania als bron?',['Tacitus was een Germaanse koning','Het is geschreven door een buitenstaander en kan een gekleurd beeld geven','Het bevat alleen foto’s','Het werd geschreven in 1945'],1,'Tacitus was geen Germaan. Zijn tekst kan een bepaald beeld of oordeel over hen tonen.'],
+['germanen','Wat toont de kom volgens de PowerPoint aan?',['Alleen oorlog','Vreedzame handel tussen Romeinen en Germanen','Dat Germanen geen voorwerpen maakten','Dat Romeinen geen leger hadden'],1,'De kom wijst erop dat er ook vreedzame handel was.'],
+['germanen','Hoe konden Germanen het Romeins burgerschap verkrijgen?',['Door in het Romeinse leger te dienen','Door naar Rome te verhuizen als kind','Door een boek te schrijven','Door koning te worden'],0,'Germanen konden via legerdienst het Romeins burgerschap verkrijgen.'],
+['germanen','Wat was een gevolg van de invallen van de Hunnen?',['Germanen vluchtten en trokken het Romeinse Rijk binnen','Het Romeinse Rijk werd meteen groter','De Hunnen werden Romeinse keizers','De volksverhuizing stopte'],0,'De Hunnen zetten de Germanen onder druk, waardoor die richting Romeins gebied trokken.'],
+['germanen','Welke uitspraak over 476 is juist?',['De val gebeurde volledig onverwacht','De druk van Germaanse groepen bestond al langer','Er waren voordien geen conflicten','De Hunnen stichtten het West-Romeinse Rijk'],1,'De Germanen zetten de grenzen al lange tijd onder druk; de val was dus geen plotse gebeurtenis.'],
+['germanen','Welke Germaanse groepen vestigden zich volgens de les in Groot-Brittannië?',['Angelen en Saksen','Ostrogoten','Vandalen','Visigoten'],0,'Angelen en Saksen vestigden zich in Groot-Brittannië.'],
+['germanen','Welke twee delen ontstonden bij de splitsing van het Romeinse Rijk in 395?',['Noord en Zuid','West-Romeinse en Oost-Romeinse Rijk','Frankisch en Hunnenrijk','Gallië en Germania'],1,'Het West-Romeinse en Oost-Romeinse Rijk. Het Oost-Romeinse Rijk bleef bestaan tot 1453.'],
+['heersers','Welke koning verenigde de Frankische stammen?',['Merovech','Childerik I','Clovis I','Pepijn de Korte'],2,'Clovis slaagde erin alle Frankische stammen te verenigen.'],
+['heersers','Wat was bijzonder aan Clovis als heerser over Gallië?',['Hij was de eerste katholieke koning','Hij was de laatste Romeinse keizer','Hij schafte het christendom af','Hij was hofmeier'],0,'Clovis was de eerste katholieke koning die heerste over Gallië.'],
+['heersers','Waarom bekeerde Clovis zich volgens de legende tot het christendom?',['Hij wilde naar Rome reizen','God zou hem geholpen hebben om de Alemannen te verslaan','De Hunnen dwongen hem','Hij wilde de Salische wet schrijven'],1,'Dat is de verklaring volgens de legende in de PowerPoint.'],
+['heersers','Wat was de Salische wet?',['Een Romeinse belasting','Opgeschreven Germaans gewoonterecht','Een kerkelijk gebed','Een handelsverdrag'],1,'Clovis liet rond 507 het Germaanse gewoonterecht opschrijven om orde te handhaven.'],
+['heersers','Wat gebeurde er met het Frankische Rijk na Clovis’ dood?',['Het bleef volledig één rijk','Het werd verdeeld onder zijn zonen','Het werd deel van het Hunnenrijk','Het verdween meteen'],1,'Het rijk werd volgens het erfrecht verdeeld onder zijn zonen.'],
+['heersers','Wat was een hofmeier oorspronkelijk?',['Hoofd van de hofhouding','Een bisschop','Een boer','Een Romeinse soldaat'],0,'De hofmeier leidde de hofhouding en kreeg later steeds meer politieke macht.'],
+['heersers','Wie kreeg de effectieve macht in handen toen Merovingische koningen zwakker werden?',['De hofmeiers','De boeren','De Hunnen','De bisschoppen van Rome alleen'],0,'De hofmeiers gingen in bepaalde gebieden als plaatsvervanger van de koning optreden.'],
+['heersers','Hoe maakte Pepijn de Korte een einde aan de Merovingische dynastie?',['Hij versloeg Clovis','Hij zette de laatste Merovingische koning af en kreeg steun van de Kerk','Hij verdeelde Rome','Hij werd door de Hunnen gekozen'],1,'De Merovingische positie was verzwakt; Pepijn had de effectieve macht en kreeg steun van de Kerk.'],
+['heersers','Welke stad kreeg Karel de Grote in handen?',['Athene','Rome','Constantinopel','Jeruzalem'],1,'De inname van Rome was belangrijk voor zijn band met de paus.'],
+['heersers','Waarom was de kroning door de paus belangrijk voor Karel de Grote?',['Zijn macht kon als door God gegeven worden voorgesteld','Hij kreeg daardoor het Romeinse burgerschap','Hij werd koning van de Hunnen','Hij mocht geen oorlog meer voeren'],0,'Karel en de Kerk konden stellen dat zijn macht door God gegeven was.'],
+['heersers','Welke gebieden werden bedreigd in West-Europa in de 9e-10e eeuw?',['Alleen door Romeinen','Door Noormannen, Hongaren en Arabieren','Door de Grieken','Door de Franken alleen'],1,'Deze groepen bedreigden West-Europa volgens de PowerPoint.'],
+['heersers','Wat gebeurde met het Karolingische Rijk?',['Het werd opgesplitst onder de drie zonen van Lodewijk','Het werd verenigd met het Hunnenrijk','Het bleef eeuwen onveranderd','Het werd een democratie'],0,'Het rijk viel uiteen nadat het onder de drie zonen van Lodewijk verdeeld werd.']
+];
+const eras=[
+['Prehistorie','Tot ca. 3.300 v.Chr.','Oude steentijd en nieuwe steentijd.'],
+['Oude steentijd','Ca. 2,5 miljoen – 10.000 v.Chr.','Jagen, plukken en vissen; geen vaste verblijfplaats.'],
+['Nieuwe steentijd','10.000 – 3.200 v.Chr.','Overgang van jager-verzamelaar naar landbouwsamenleving.'],
+['Oude nabije oosten','3.300 – 800 v.Chr.','Ontstaan van (spijker)schrift en verschillende samenlevingen.'],
+['Klassieke oudheid','800 v.Chr. – 476 na Chr.','Bloei van de Griekse en Romeinse beschaving; ontstaan van het christendom.'],
+['Middeleeuwen','476 – 1492','Vroege, hoge en late middeleeuwen; christendom speelt een grote culturele rol.'],
+['Vroegmoderne tijd','1492 – 1789','Columbus, humanisme, renaissance, boekdrukkunst en protestantisme.'],
+['Moderne tijd','1789 – 1945','Industriële samenleving, sociale tegenstellingen, natiestaten en wereldoorlogen.'],
+['Hedendaagse tijd','1945 – heden','Koude Oorlog, technologische ontwikkeling en opwarming van de aarde.']
+];
+const cards=[
+['Continuïteit','Iets blijft min of meer onveranderd.'],
+['Discontinuïteit','Een verandering of breuk in bepaalde aspecten van de samenleving.'],
+['Economisch domein','Alles wat te maken heeft met economie, geld, handel en werk.'],
+['Politiek domein','Macht, bestuur, politieke partijen en verkiezingen.'],
+['Cultureel domein','Wetenschap, godsdienst, kunst en sport.'],
+['Sociaal domein','Mensen en hun onderlinge relaties, status en discriminatie.'],
+['Materiële bron','Een tastbaar voorwerp of overblijfsel uit het verleden.'],
+['Geschreven bron','Een bron die bestaat uit geschreven tekst.'],
+['Tacitus','Romeinse auteur die rond 98 na Chr. Germania schreef.'],
+['Volksverhuizing','Verplaatsing van volkeren; de Hunnen zetten Germaanse groepen onder druk.'],
+['Clovis I','Frankische koning die de Frankische stammen verenigde en zich tot het christendom bekeerde.'],
+['Merovingische dynastie','Dynastie genoemd naar Merovech, een vroege Frankische koning.'],
+['Salische wet','Opgeschreven Germaans gewoonterecht dat Clovis rond 507 liet vastleggen.'],
+['Hofmeier','Oorspronkelijk hoofd van de hofhouding; kreeg later steeds meer macht.'],
+['Pepijn de Korte','Hofmeier die de laatste Merovingische koning afzette en zelf koning werd.'],
+['Karel de Grote','Heerser die het Frankische Rijk uitbreidde en door de paus tot keizer werd gekroond.'],
+['Oost-Romeinse Rijk','Het oostelijke deel van het Romeinse Rijk; bleef bestaan tot 1453.']
+];
+const typing=[
+['Wat zijn de vier domeinen van de geschiedenis?','Economisch, politiek, cultureel en sociaal.'],
+['Leg continuïteit uit.','Iets blijft min of meer onveranderd.'],
+['Leg discontinuïteit uit.','Een verandering of breuk in bepaalde aspecten van de samenleving.'],
+['Waarom trokken Germanen het Romeinse Rijk binnen?','De Hunnen zetten hen onder druk; het Romeinse Rijk bood ook kansen op werk, handel, welvaart en Romeins burgerschap.'],
+['Waarom was 476 geen plotse gebeurtenis?','Germaanse groepen zorgden al lange tijd voor problemen en zetten de grenzen van het rijk onder druk.'],
+['Wat was de Salische wet?','Het opgeschreven Germaanse gewoonterecht dat Clovis rond 507 liet vastleggen om orde te handhaven.'],
+['Wat is een hofmeier?','Oorspronkelijk het hoofd van de hofhouding; later kon hij als plaatsvervanger van de koning optreden.'],
+['Waarom was de pauselijke kroning belangrijk voor Karel de Grote?','Zijn macht kon zo worden voorgesteld als macht die door God gegeven was.'],
+['Wat gebeurde met het rijk na de dood van Lodewijk?','Het werd opgesplitst en verdeeld onder zijn drie zonen, waardoor het rijk uiteenviel.']
+];
+let score=0,right=0,streak=0,quizRight=0,deck=[],qi=0,answered=false,cardIndex=0,cardFlipped=false,typeIndex=0;
+const $=id=>document.getElementById(id);
+function showTab(name){document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));$(name).classList.remove('hidden');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function goHome(){showTab('home')}
+function updateStats(){$('score').textContent=score;$('right').textContent=right;$('streak').textContent=streak}
+function startQuiz(topic){deck=questions.filter(q=>topic==='all'||q[0]===topic).sort(()=>Math.random()-.5);qi=0;quizRight=0;showTab('quiz');$('quizTopic').textContent=topic==='all'?'Gemengde quiz':topic==='timeline'?'Tijdlijn':topic==='germanen'?'Germanen & Romeinen':'Krijgers worden heersers';renderQ()}
+function renderQ(){answered=false;let q=deck[qi];$('count').textContent=`Vraag ${qi+1} van ${deck.length}`;$('bar').style.width=`${qi/deck.length*100}%`;$('question').textContent=q[1];$('answers').innerHTML='';$('feedback').innerHTML='';$('next').classList.add('hidden');let opts=q[2].map((x,i)=>({x,i})).sort(()=>Math.random()-.5);opts.forEach(o=>{let b=document.createElement('button');b.className='answer';b.textContent=o.x;b.onclick=()=>choose(b,o.i);$('answers').appendChild(b)})}
+function choose(btn,index){if(answered)return;answered=true;let q=deck[qi],ok=index===q[3];document.querySelectorAll('.answer').forEach(b=>{b.disabled=true;if(b.textContent===q[2][q[3]])b.classList.add('correct')});if(ok){score+=10;right++;quizRight++;streak++;$('feedback').innerHTML=`<div class="feedback good">✅ Juist! ${q[4]}</div>`}else{streak=0;btn.classList.add('wrong');$('feedback').innerHTML=`<div class="feedback bad">❌ Niet helemaal. Juiste antwoord: <b>${q[2][q[3]]}</b><br>${q[4]}</div>`}updateStats();$('next').classList.remove('hidden');$('next').textContent=qi===deck.length-1?'Resultaat bekijken':'Volgende vraag →'}
+function nextQuestion(){if(qi<deck.length-1){qi++;renderQ()}else{$('bar').style.width='100%';$('question').textContent=`Klaar! Je behaalde ${quizRight} juiste antwoorden op ${deck.length}.`; $('answers').innerHTML='';$('feedback').innerHTML='<div class="feedback good">Goed gewerkt. Oefen nog eens de onderwerpen waar je twijfelde.</div>';$('next').classList.add('hidden')}}
+$('timelineList').innerHTML=eras.map(e=>`<div class="era"><div class="date">${e[1]}</div><div><b>${e[0]}</b><div class="small">${e[2]}</div></div></div>`).join('');
+function renderCard(){$('flashTerm').textContent=cards[cardIndex][0];$('flashHint').textContent=cardFlipped?cards[cardIndex][1]:'Klik om het antwoord te tonen';$('cardCount').textContent=`${cardIndex+1} / ${cards.length}`}
+function flipCard(){cardFlipped=!cardFlipped;renderCard()}function nextCard(){cardIndex=(cardIndex+1)%cards.length;cardFlipped=false;renderCard()}function prevCard(){cardIndex=(cardIndex-1+cards.length)%cards.length;cardFlipped=false;renderCard()}
+function renderTyped(){$('typeQ').textContent=typing[typeIndex][0];$('typeCount').textContent=`Vraag ${typeIndex+1} van ${typing.length}`;$('typed').value='';$('typedFeedback').innerHTML=''}
+function showTyped(){if(!$('typed').value.trim()){$('typedFeedback').innerHTML='<div class="feedback bad">Vul eerst een antwoord in.</div>';return}$('typedFeedback').innerHTML=`<div class="feedback good"><b>Voorbeeldantwoord:</b><br>${typing[typeIndex][1]}<p class="small">Vergelijk jouw antwoord: heb je de belangrijkste onderdelen vermeld?</p></div>`}
+function nextTyped(){typeIndex=(typeIndex+1)%typing.length;renderTyped()}
+renderCard();renderTyped();
+</script>
+</body></html>
